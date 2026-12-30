@@ -11,6 +11,7 @@
 #include "bengal-qrd.dtsi"
 #include "bengal-pmi632.dtsi"
 #include "bengal-thermal-pmi632-overlay.dtsi"
+#include "display/gta4l-sde-display.dtsi"
 #include <dt-bindings/iio/qti_power_supply_iio.h>
 
 / {
