@@ -24,6 +24,7 @@
 #include "wlan/bengal-cnss.dtsi"
 #include "bt/bengal-bt.dtsi"
 #include "video/bengal-vidc.dtsi"
+#include "camera/gta4l-camera.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Bengal QRD";
