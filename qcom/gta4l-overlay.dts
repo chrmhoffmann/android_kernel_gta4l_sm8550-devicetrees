@@ -21,6 +21,7 @@
 #include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
 #include "graphics/gpu/bengal-gpu.dtsi"
 #include "wlan/bengal-cnss.dtsi"
+#include "bt/bengal-bt.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Bengal QRD";
