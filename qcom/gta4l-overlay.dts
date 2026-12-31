@@ -20,6 +20,7 @@
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
 #include "graphics/gpu/bengal-gpu.dtsi"
+#include "wlan/bengal-cnss.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Bengal QRD";
