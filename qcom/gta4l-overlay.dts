@@ -23,11 +23,17 @@
 #include "gpu/bengal-gpu-pwrlevels.dtsi"
 #include "wlan/bengal-cnss.dtsi"
 #include "bt/bengal-bt.dtsi"
+#include "video/bengal-vidc.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Bengal QRD";
 	compatible = "qcom,bengal-qrd", "qcom,bengal", "qcom,qrd";
 	qcom,board-id = <0x1000B 0>;
+};
+
+/* TrustZone accepts the video firmware only at the address of the 4.19 kernel */
+&video_mem {
+	reg = <0x0 0x51400000 0x0 0x500000>;
 };
 
 /* The QG driver uses the first node with the name qcom,battery-data */
