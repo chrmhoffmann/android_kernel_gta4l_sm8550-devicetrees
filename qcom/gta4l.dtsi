@@ -82,6 +82,18 @@
 	};
 };
 
+&soc {
+	qcom,dma-heaps {
+		/*
+		 * Widevine shares these buffers with the crypto engine and
+		 * expects them to be uncached.
+		 */
+		qcom,qseecom {
+			qcom,uncached-heap;
+		};
+	};
+};
+
 /*
  * The bootloader looks for the touch chips below this path and removes "status"
  * from the one that matches the panel. The kernel does not use these nodes, the
