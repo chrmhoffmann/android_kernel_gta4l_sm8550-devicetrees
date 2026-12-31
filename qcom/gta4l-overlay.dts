@@ -188,6 +188,11 @@
 	qcom,connector-internal-pull-kohm = <30>;
 	qcom,auto-recharge-vbat-mv = <4000000>;
 	qcom,float-option = <1>;
+	samsung,batt-cycle-ranges = <   0    299 4400000>,
+				    < 300    399 4380000>,
+				    < 400    699 4360000>,
+				    < 700    999 4340000>,
+				    <1000 999999 4290000>;
 	qcom,thermal-mitigation = <4200000 3500000 3000000
 			2500000 2000000 1500000 1000000 500000>;
 };
