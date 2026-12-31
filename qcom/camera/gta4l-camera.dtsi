@@ -9,11 +9,11 @@
 
 &actuator_rear {
 	/delete-property/ cam_vaf-supply;
-	/delete-property/ regulator-names;
-	/delete-property/ rgltr-cntrl-support;
-	/delete-property/ rgltr-min-voltage;
-	/delete-property/ rgltr-max-voltage;
-	/delete-property/ rgltr-load-current;
+	/* The driver only switches the GPIO if there is a regulator */
+	regulator-names = "cam_vaf";
+	rgltr-min-voltage = <0>;
+	rgltr-max-voltage = <0>;
+	rgltr-load-current = <0>;
 	gpio-no-mux = <0>;
 	pinctrl-names = "cam_default", "cam_suspend";
 	pinctrl-0 = <&cam_sensor_rear0_vaf_active>;
@@ -112,11 +112,11 @@
 
 &actuator_rear_aux {
 	/delete-property/ cam_vaf-supply;
-	/delete-property/ regulator-names;
-	/delete-property/ rgltr-cntrl-support;
-	/delete-property/ rgltr-min-voltage;
-	/delete-property/ rgltr-max-voltage;
-	/delete-property/ rgltr-load-current;
+	/* The driver only switches the GPIO if there is a regulator */
+	regulator-names = "cam_vaf";
+	rgltr-min-voltage = <0>;
+	rgltr-max-voltage = <0>;
+	rgltr-load-current = <0>;
 };
 
 &eeprom_rear_aux {
