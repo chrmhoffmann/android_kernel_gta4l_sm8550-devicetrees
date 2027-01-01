@@ -131,10 +131,6 @@
 	};
 };
 
-&wdog {
-	qcom,bark-time = <15000>;
-};
-
 &qusb_phy0 {
 	qcom,tune2-efuse-correction = <(-8)>;
 };
