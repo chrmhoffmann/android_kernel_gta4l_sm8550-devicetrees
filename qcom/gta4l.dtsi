@@ -57,6 +57,71 @@
 	regulator-always-on;
 };
 
+/* Use the lower memory frequencies too, like the 4.19 kernel */
+&ddr_freq_table {
+	ddr4 {
+		qcom,freq-tbl =
+			<  300000 >,
+			<  451000 >,
+			<  547000 >,
+			<  768000 >,
+			< 1017000 >,
+			< 1353000 >,
+			< 1555000 >,
+			< 1804000 >,
+			< 2092000 >;
+	};
+};
+
+&qcom_memlat {
+	ddr {
+		silver {
+			ddr4-tbl {
+				qcom,cpufreq-memfreq-tbl =
+					<  864000  300000 >,
+					< 1305600  547000 >,
+					< 1420000  768000 >,
+					< 1904000 1017000 >,
+					< 2016000 1353000 >;
+			};
+		};
+
+		gold {
+			ddr4-tbl {
+				qcom,cpufreq-memfreq-tbl =
+					<  902400  451000 >,
+					< 1401600 1017000 >,
+					< 1804800 1555000 >,
+					< 2016000 1804000 >,
+					< 2112000 2092000 >;
+			};
+		};
+
+		silver-compute {
+			ddr4-tbl {
+				qcom,cpufreq-memfreq-tbl =
+					<  614400  300000 >,
+					< 1017600  451000 >,
+					< 1420000  547000 >,
+					< 1904000  768000 >,
+					< 2016000 1353000 >;
+			};
+		};
+
+		gold-compute {
+			ddr4-tbl {
+				qcom,cpufreq-memfreq-tbl =
+					<  902400  300000 >,
+					< 1056000  547000 >,
+					< 1401680  768000 >,
+					< 1804800 1017000 >,
+					< 2016000 1804000 >,
+					< 2112000 2092000 >;
+			};
+		};
+	};
+};
+
 /* Not fitted */
 &pm8008_8 {
 	status = "disabled";
