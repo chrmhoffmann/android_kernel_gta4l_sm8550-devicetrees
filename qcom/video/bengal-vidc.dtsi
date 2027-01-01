@@ -11,9 +11,7 @@
 		/* Firmware */
 		memory-region = <&video_mem>;
 		pas-id = <9>;
-		interconnect-names = "crypto-ddr";
-		interconnects = <&system_noc MASTER_CRYPTO_CORE0
-				&bimc SLAVE_EBI_CH0>;
+		vidc,firmware-name = "venus";
 
 		/* From bengal.dtsi of kernel 4.19 */
 		qcom,cx-ipeak-data = <&cx_ipeak_lm 6>;
@@ -38,33 +36,25 @@
 		qcom,allowed-clock-rates = <133330000 240000000 300000000
 			384000000>;
 
-		/* Buses */
-		bus_cnoc {
-			compatible = "qcom,msm-vidc,bus";
-			label = "cnoc";
-			interconnects = <&bimc MASTER_AMPSS_M0
-					&config_noc SLAVE_VENUS_CFG>;
-			qcom,mode = "performance";
-			qcom,bus-range-kbps = <1000 1000>;
-		};
-
-		venus_bus_ddr {
-			compatible = "qcom,msm-vidc,bus";
-			label = "venus-ddr";
-			interconnects = <&mmnrt_virt MASTER_VIDEO_P0
-					&bimc SLAVE_EBI_CH0>;
-			qcom,mode  = "vidc-ar50-ddr";
-			qcom,bus-range-kbps = <1000 6500000>;
-		};
-
-		arm9_bus_ddr {
-			compatible = "qcom,msm-vidc,bus";
-			label = "venus-arm9-ddr";
-			interconnects = <&mmnrt_virt MASTER_VIDEO_P0
-					&bimc SLAVE_EBI_CH0>;
-			qcom,mode = "performance";
-			qcom,bus-range-kbps = <1000 1000>;
-		};
+		/*
+		 * Buses, venus-ddr has to be the last one: the driver skips the
+		 * fixed votes as soon as there is a vote for it. The firmware
+		 * authentication needs crypto-ddr.
+		 */
+		interconnect-names = "venus-cnoc", "venus-arm9-ddr",
+			"crypto-ddr", "venus-ddr";
+		interconnects = <&bimc MASTER_AMPSS_M0
+				&config_noc SLAVE_VENUS_CFG>,
+			<&mmnrt_virt MASTER_VIDEO_P0
+				&bimc SLAVE_EBI_CH0>,
+			<&system_noc MASTER_CRYPTO_CORE0
+				&bimc SLAVE_EBI_CH0>,
+			<&mmnrt_virt MASTER_VIDEO_P0
+				&bimc SLAVE_EBI_CH0>;
+		qcom,bus-range-kbps = <1000 1000
+				1000 1000
+				152000 152000
+				1000 6500000>;
 
 		/* MMUs */
 		non_secure_cb {
