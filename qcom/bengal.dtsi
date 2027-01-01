@@ -543,9 +543,11 @@
 		};
 
 		ramoops_mem: ramoops_region {
+			compatible = "ramoops";
 			alloc-ranges = <0x0 0x00000000 0xffffffff 0xffffffff>;
 			size = <0x0 0x200000>;
-			no-map;
+			pmsg-size = <0x200000>;
+			mem-type = <2>;
 		};
 
 		audio_cma_mem: audio_cma_region {
@@ -597,8 +599,7 @@
 		<&rpmcc RPM_SMD_QUP_A_CLK>;
 	};
 
-	mmnrt_virt: interconnect1@1880000 {
-		reg = <0x01880000 0x5f080>;
+	mmnrt_virt: interconnect@0 {
 		compatible = "qcom,bengal-mmnrt_virt";
 		#interconnect-cells = <1>;
 		qcom,util-factor = <142>;
@@ -608,8 +609,7 @@
 			 <&rpmcc RPM_SMD_MMNRT_A_CLK>;
 	 };
 
-	mmrt_virt: interconnect2@1880000 {
-		reg = <0x01880000 0x5f080>;
+	mmrt_virt: interconnect@1 {
 		compatible = "qcom,bengal-mmrt_virt";
 		#interconnect-cells = <1>;
 		qcom,util-factor = <139>;
@@ -733,6 +733,7 @@
 	rpm-sleep-stats@4690000 {
 		compatible = "qcom,rpm-sleep-stats";
 		reg = <0x04690000 0x400>;
+		ss-name = "modem", "adsp", "cdsp";
 	};
 
 	qcom,rpm-master-stats@45f0150 {
@@ -2248,13 +2249,6 @@
 	qcom,sps {
 		compatible = "qcom,msm-sps-4k";
 		qcom,pipe-attr-ee;
-	};
-
-	qcom_ramoops {
-		compatible = "qcom,ramoops";
-		memory-region = <&ramoops_mem>;
-		pmsg-size = <0x200000>;
-		mem-type = <2>;
 	};
 
 	qfprom: qfprom@1b40000 {
