@@ -147,6 +147,11 @@
 	};
 };
 
+&tlmm {
+	/* Serial engine 5, not accessible from Linux */
+	qcom,gpios-reserved = <14 15 16 17>;
+};
+
 &thermal_zones {
 	/* Not fitted */
 	/delete-node/ camera-therm;
