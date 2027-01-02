@@ -284,3 +284,37 @@
 &dai_mi2s0_tx {
 	qcom,msm-mi2s-lines = <2>;
 };
+
+&rpm_msg_ram {
+	#address-cells = <1>;
+	#size-cells = <1>;
+	ranges = <0 0x45f0000 0x7000>;
+
+	apss_master_stats: sram@150 {
+		reg = <0x150 0x50>;
+	};
+
+	adsp_master_stats: sram@2150 {
+		reg = <0x2150 0x50>;
+	};
+
+	cdsp_master_stats: sram@3150 {
+		reg = <0x3150 0x50>;
+	};
+};
+
+&soc {
+	/delete-node/ qcom,rpm-master-stats@45f0150;
+
+	/*
+	 * The firmware protects the stats of the MPSS at 0x1150 and of the TZ
+	 * at 0x4150, reading them resets the device.
+	 */
+	rpm-master-stats {
+		compatible = "qcom,rpm-master-stats";
+		qcom,rpm-msg-ram = <&apss_master_stats>,
+				   <&adsp_master_stats>,
+				   <&cdsp_master_stats>;
+		qcom,master-names = "APSS", "ADSP", "CDSP";
+	};
+};
